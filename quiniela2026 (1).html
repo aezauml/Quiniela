@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiniela Mundial 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.14.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g1:#006644;--g2:#00875A;--g3:#D1FAE5;--g4:#ECFDF5;
+  --oro:#D97706;--oro2:#FEF3C7;--oro3:#F59E0B;
+  --rojo:#DC2626;--azul:#1D4ED8;--gris:#6B7280;
+  --txt:#111827;--brd:#E5E7EB;--fondo:#F3F4F6;
+  --white:#ffffff;--r:10px;
+  --shadow:0 1px 4px rgba(0,0,0,.08);
+}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--fondo);color:var(--txt);min-height:100vh;font-size:14px}
+.hdr{background:linear-gradient(160deg,#071e13 0%,#0d3321 60%,#071e13 100%);position:relative;overflow:hidden}
+.hdr-stripe{height:3px;background:linear-gradient(90deg,#00875A 0%,#F59E0B 33%,#DC2626 66%,#1D4ED8 100%)}
+.hdr-inner{max-width:1080px;margin:0 auto;padding:1.25rem 1.5rem;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.5rem}
+.hdr-logo{display:flex;flex-direction:column;align-items:center;gap:.15rem}
+.logo-ball{font-size:3rem;line-height:1;filter:drop-shadow(0 0 14px rgba(245,158,11,.6))}
+.logo-wc{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:#fff;letter-spacing:.08em;line-height:1}
+.logo-yr{font-size:.65rem;color:rgba(255,255,255,.45);letter-spacing:.18em;text-transform:uppercase}
+.hdr-mid h1{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:#fff;letter-spacing:.05em;margin-bottom:.2rem}
+.hdr-mid p{font-size:.75rem;color:rgba(255,255,255,.5);line-height:1.5}
+.live-badge{display:inline-flex;align-items:center;gap:.3rem;background:rgba(220,38,38,.15);border:1px solid rgba(220,38,38,.4);color:#FCA5A5;font-size:.7rem;font-weight:600;padding:.2rem .6rem;border-radius:20px;margin-left:.5rem}
+.live-dot{width:6px;height:6px;background:#EF4444;border-radius:50%;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+.kpi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:.6rem .8rem;text-align:center}
+.kpi-n{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:#fff;line-height:1}
+.kpi-n.green{color:#34D399}.kpi-n.gold{color:#FCD34D}.kpi-n.blue{color:#93C5FD}
+.kpi-l{font-size:.65rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.1em;margin-top:.1rem}
+.tabs{background:#fff;border-bottom:1px solid var(--brd);position:sticky;top:0;z-index:100;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.tabs-row{max-width:1080px;margin:0 auto;display:flex}
+.tab{flex:1;min-width:0;padding:.8rem .5rem;border:none;background:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:.8rem;font-weight:600;color:var(--gris);cursor:pointer;border-bottom:2.5px solid transparent;display:flex;align-items:center;justify-content:center;gap:.35rem;transition:all .2s;white-space:nowrap}
+.tab:hover{color:var(--g1);background:#F0FFF8}
+.tab.on{color:var(--g1);border-bottom-color:var(--g2);background:#F0FFF8}
+.main{max-width:1080px;margin:0 auto;padding:1.25rem 1rem}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--white);border:1px solid var(--brd);border-radius:var(--r);box-shadow:var(--shadow)}
+.reg-wrap{max-width:480px;margin:0 auto}
+.reg-hd{padding:1.5rem 1.5rem .5rem;border-bottom:1px solid var(--brd)}
+.reg-hd h2{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--g1);letter-spacing:.04em}
+.reg-hd p{font-size:.8rem;color:var(--gris);margin-top:.2rem;line-height:1.5}
+.reg-body{padding:1.25rem 1.5rem}
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:.75rem;font-weight:700;color:var(--txt);margin-bottom:.3rem;letter-spacing:.02em}
+.field input{width:100%;padding:.65rem .9rem;border:1.5px solid var(--brd);border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.85rem;color:var(--txt);outline:none;transition:border .18s}
+.field input:focus{border-color:var(--g2);box-shadow:0 0 0 3px rgba(0,135,90,.1)}
+.field input.er{border-color:var(--rojo)}
+.err{font-size:.72rem;color:var(--rojo);margin-top:.2rem;display:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;padding:.75rem;background:var(--g1);color:#fff;border:none;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:background .18s;margin-top:.5rem}
+.btn:hover{background:var(--g2)}
+.btn:disabled{background:#9CA3AF;cursor:not-allowed}
+.btn.secondary{background:var(--azul)}.btn.secondary:hover{background:#1e40af}
+.btn.sm{width:auto;padding:.5rem 1.1rem;font-size:.8rem}
+.btn.ghost{background:none;color:var(--gris);border:1px solid var(--brd);font-weight:500}
+.btn.ghost:hover{background:var(--fondo);color:var(--txt)}
+.link-btn{background:none;border:none;color:var(--g1);font-size:.82rem;font-weight:700;cursor:pointer;text-decoration:underline}
+.welcome-box{background:var(--g4);border:1px solid #A7F3D0;border-radius:var(--r);padding:1.25rem 1.5rem;margin-bottom:1rem}
+.welcome-box h3{font-size:1rem;font-weight:700;color:var(--g1);margin-bottom:.3rem}
+.welcome-box p{font-size:.82rem;color:var(--gris);line-height:1.5}
+.user-chip{display:inline-flex;align-items:center;gap:.4rem;background:var(--g3);color:var(--g1);padding:.3rem .8rem;border-radius:20px;font-size:.78rem;font-weight:700;margin-bottom:.75rem}
+.actions-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.status-bar{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:.65rem 1rem;margin-bottom:1rem;font-size:.78rem;color:#1D4ED8;display:flex;align-items:center;gap:.5rem}
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--txt);letter-spacing:.05em}
+.filter-row{display:flex;gap:.4rem;flex-wrap:wrap}
+.chip{padding:.3rem .75rem;border:1px solid var(--brd);border-radius:20px;background:#fff;font-size:.75rem;font-weight:600;color:var(--gris);cursor:pointer;transition:all .18s}
+.chip:hover,.chip.on{background:var(--g1);color:#fff;border-color:var(--g1)}
+.phase-header{display:flex;align-items:center;gap:.75rem;margin:1.25rem 0 .6rem;padding-bottom:.4rem;border-bottom:2px solid var(--g3)}
+.phase-title{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--txt);letter-spacing:.05em}
+.phase-pill{font-size:.68rem;font-weight:700;padding:.2rem .65rem;border-radius:20px;background:var(--g1);color:#fff;letter-spacing:.05em}
+.progress-mini{font-size:.75rem;color:var(--gris);margin-left:auto}
+.mcard{background:var(--white);border:1px solid var(--brd);border-radius:9px;margin-bottom:.4rem;overflow:hidden;transition:border .15s}
+.mcard:hover{border-color:#D1D5DB}
+.mcard.locked{opacity:.72;background:#FAFAFA}
+.mcard.mx-match{border-left:3px solid #006847}
+.mhdr{background:#F9FAFB;padding:.35rem .85rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--brd)}
+.mhdr-left{font-size:.7rem;color:var(--gris);font-weight:500}
+.mhdr-right{display:flex;align-items:center;gap:.5rem}
+.venue{font-size:.68rem;color:#9CA3AF}
+.lbadge{font-size:.67rem;font-weight:700;padding:.15rem .45rem;border-radius:4px}
+.lbadge.open{background:#D1FAE5;color:#065F46}
+.lbadge.locked{background:#FEE2E2;color:#991B1B}
+.lbadge.soon{background:#FEF3C7;color:#92400E}
+.mbody{padding:.6rem .85rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.6rem}
+.team{display:flex;align-items:center;gap:.45rem}
+.team.away{flex-direction:row-reverse}
+.tflag{font-size:1.3rem;line-height:1}
+.tname{font-size:.82rem;font-weight:700;color:var(--txt)}
+.away .tname{text-align:right}
+.center-col{display:flex;flex-direction:column;align-items:center;gap:.3rem}
+.vs-lbl{font-size:.65rem;font-weight:700;color:#9CA3AF;letter-spacing:.06em}
+.scores{display:flex;align-items:center;gap:.35rem}
+.sinput{width:34px;height:34px;border:1.5px solid var(--brd);border-radius:6px;text-align:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem;font-weight:700;color:var(--txt);outline:none;transition:all .18s;-moz-appearance:textfield}
+.sinput::-webkit-outer-spin-button,.sinput::-webkit-inner-spin-button{-webkit-appearance:none}
+.sinput:focus{border-color:var(--g2);box-shadow:0 0 0 3px rgba(0,135,90,.1)}
+.sinput:disabled{background:#F3F4F6;color:#9CA3AF;cursor:not-allowed}
+.sinput.filled{border-color:var(--g2);background:var(--g4)}
+.sdash{font-size:.9rem;font-weight:700;color:#9CA3AF}
+.result-row{font-size:.68rem;color:var(--gris);text-align:center;padding:.2rem .85rem .4rem;display:flex;justify-content:center;align-items:center;gap:.5rem}
+.result-real{font-weight:700;color:var(--txt)}
+.acert-badge{font-size:.67rem;padding:.1rem .4rem;border-radius:4px;font-weight:700}
+.acert-badge.hit{background:#D1FAE5;color:#065F46}
+.acert-badge.exact{background:#FEF3C7;color:#92400E}
+.acert-badge.miss{background:#FEE2E2;color:#991B1B}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem;margin-bottom:1rem}
+.scard{background:var(--white);border:1px solid var(--brd);border-radius:9px;padding:.85rem 1rem;text-align:center;box-shadow:var(--shadow)}
+.scard-n{font-family:'Bebas Neue',sans-serif;font-size:2rem;line-height:1;color:var(--g1)}
+.scard-n.gold{color:var(--oro)}.scard-n.blue{color:var(--azul)}.scard-n.red{color:var(--rojo)}
+.scard-l{font-size:.72rem;color:var(--gris);margin-top:.15rem}
+.tabla-card{background:var(--white);border:1px solid var(--brd);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.tabla-hd{background:var(--g1);color:#fff;padding:.7rem 1rem;font-size:.78rem;font-weight:700;display:flex;align-items:center;gap:.5rem}
+.tcols{display:grid;grid-template-columns:2rem 1.5fr repeat(4,4.5rem);padding:.55rem 1rem;font-size:.72rem;font-weight:700;color:var(--gris);letter-spacing:.04em;background:#F9FAFB;border-bottom:1px solid var(--brd);gap:.25rem}
+.trow{display:grid;grid-template-columns:2rem 1.5fr repeat(4,4.5rem);padding:.6rem 1rem;border-bottom:.5px solid var(--brd);font-size:.8rem;gap:.25rem;align-items:center}
+.trow:last-child{border-bottom:none}
+.trow:hover{background:#F9FAFB}
+.trow.r1{background:#FFFDE7}.trow.r2{background:#F5F5F5}.trow.r3{background:#FFF3E0}
+.pts-chip{display:inline-block;padding:.18rem .55rem;border-radius:6px;font-weight:700;font-size:.78rem}
+.pts-chip.g{background:#D1FAE5;color:#065F46}
+.pts-chip.s{background:#E5E7EB;color:#374151}
+.pts-chip.b{background:#FEF3C7;color:#92400E}
+.pts-chip.n{background:var(--g4);color:var(--g1)}
+.progress-bar-wrap{height:4px;background:var(--g3);border-radius:2px;overflow:hidden;margin-top:.2rem}
+.progress-bar{height:100%;background:var(--g1);border-radius:2px;transition:width .5s ease}
+.savebar{background:#fff;border-top:1px solid var(--brd);padding:.65rem 1rem;position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;z-index:50;box-shadow:0 -2px 8px rgba(0,0,0,.06)}
+.save-info{font-size:.78rem;color:var(--gris);display:flex;align-items:center;gap:.4rem}
+.toast{position:fixed;bottom:1.2rem;right:1.2rem;background:#0F1923;color:#fff;padding:.7rem 1rem;border-radius:9px;font-size:.82rem;font-weight:500;transform:translateY(5rem);transition:transform .3s;z-index:9999;display:flex;align-items:center;gap:.4rem;max-width:300px;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.toast.show{transform:translateY(0)}
+.toast.ok{border-left:3px solid var(--g2)}.toast.er{border-left:3px solid var(--rojo)}.toast.inf{border-left:3px solid var(--oro3)}
+.empty{text-align:center;padding:3rem;color:var(--gris)}
+.empty .ico{font-size:2.5rem;margin-bottom:.75rem;opacity:.35}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:580px){
+  .hdr-inner{grid-template-columns:auto 1fr;gap:.75rem}.kpis{display:none}
+  .tcols,.trow{grid-template-columns:2rem 1fr repeat(3,3.5rem);font-size:.72rem}
+  .mbody{gap:.3rem}.tname{font-size:.75rem}.tflag{font-size:1.1rem}.sinput{width:29px;height:29px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-stripe"></div>
+  <div class="hdr-inner">
+    <div class="hdr-logo">
+      <div class="logo-ball">⚽</div>
+      <div class="logo-wc">QUINIELA</div>
+      <div class="logo-yr">MUNDIAL 2026</div>
+    </div>
+    <div class="hdr-mid">
+      <h1>FIFA World Cup 2026 <span class="live-badge"><span class="live-dot"></span>EN VIVO</span></h1>
+      <p>11 Jun – 19 Jul 2026 · USA, México &amp; Canadá · 48 selecciones · 104 partidos</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-n" id="kpi-jugadores">—</div><div class="kpi-l">Jugadores</div></div>
+      <div class="kpi"><div class="kpi-n green" id="kpi-pronos">—</div><div class="kpi-l">Pronósticos</div></div>
+      <div class="kpi"><div class="kpi-n gold" id="kpi-aciertos">—</div><div class="kpi-l">Aciertos líder</div></div>
+      <div class="kpi"><div class="kpi-n blue">36</div><div class="kpi-l">Partidos G.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tabs-row">
+    <button class="tab on" onclick="goTab('registro')"><i class="ti ti-user-plus"></i>Registro</button>
+    <button class="tab" onclick="goTab('partidos')"><i class="ti ti-ball-football"></i>Partidos</button>
+    <button class="tab" onclick="goTab('tabla')"><i class="ti ti-trophy"></i>Tabla</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- REGISTRO -->
+<div id="sec-registro" class="sec on">
+  <div class="reg-wrap">
+    <div id="frm-wrap" class="card">
+      <div class="reg-hd">
+        <h2>🏆 Únete a la Quiniela</h2>
+        <p>Crea tu cuenta para pronosticar el Mundial 2026. Puedes modificar hasta 1 hora antes de cada partido.</p>
+      </div>
+      <div class="reg-body">
+        <div class="status-bar" id="conn-bar">
+          <i class="ti ti-loader"></i> Conectando con Google Sheets...
+        </div>
+        <div class="field">
+          <label>Nombre completo</label>
+          <input type="text" id="rn" placeholder="Ej. Carlos Ramírez">
+          <div class="err" id="en">Ingresa tu nombre</div>
+        </div>
+        <div class="field">
+          <label>Correo electrónico</label>
+          <input type="email" id="rc" placeholder="correo@ejemplo.com">
+          <div class="err" id="ec">Correo inválido</div>
+        </div>
+        <div class="field">
+          <label>Teléfono (10 dígitos)</label>
+          <input type="tel" id="rt" placeholder="55 1234 5678" maxlength="15">
+          <div class="err" id="et">10 dígitos requeridos</div>
+        </div>
+        <button class="btn" id="btn-reg" onclick="registrar()"><i class="ti ti-check"></i>Registrarme</button>
+        <p style="text-align:center;margin-top:.85rem;font-size:.78rem;color:var(--gris)">
+          ¿Ya tienes cuenta? <button class="link-btn" onclick="loginModal()">Iniciar sesión</button>
+        </p>
+      </div>
+    </div>
+    <div id="logged-wrap" style="display:none">
+      <div class="welcome-box">
+        <div class="user-chip"><i class="ti ti-user-check"></i><span id="chip-name"></span></div>
+        <h3>¡Bienvenido a tu quiniela! 👋</h3>
+        <p id="logged-info"></p>
+      </div>
+      <div class="card" style="padding:1rem 1.25rem">
+        <p style="font-size:.8rem;color:var(--gris);margin-bottom:.75rem;font-weight:600">MIS ESTADÍSTICAS</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1rem" id="my-stats-grid"></div>
+        <div class="actions-row">
+          <button class="btn sm" onclick="goTab('partidos')"><i class="ti ti-ball-football"></i>Ver partidos</button>
+          <button class="btn sm secondary" onclick="goTab('tabla')"><i class="ti ti-trophy"></i>Tabla</button>
+          <button class="btn sm ghost" onclick="logout()"><i class="ti ti-logout"></i>Salir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PARTIDOS -->
+<div id="sec-partidos" class="sec">
+  <div id="prt-locked" style="display:none">
+    <div class="empty"><div class="ico">🔒</div><h3>Inicia sesión primero</h3>
+      <button class="btn sm" style="margin:.75rem auto 0" onclick="goTab('registro')">Ir al registro</button></div>
+  </div>
+  <div id="prt-content" style="display:none">
+    <div class="strip" id="prt-strip"></div>
+    <div class="top-bar">
+      <span class="section-title">Fase de Grupos — Mundial 2026</span>
+      <div class="filter-row">
+        <button class="chip on" onclick="setFiltro('todos',this)">Todos</button>
+        <button class="chip" onclick="setFiltro('mexico',this)">🇲🇽 México</button>
+        <button class="chip" onclick="setFiltro('abiertos',this)">Abiertos</button>
+        <button class="chip" onclick="setFiltro('cerrados',this)">Cerrados</button>
+        <button class="chip" onclick="setFiltro('faltantes',this)">Sin llenar</button>
+      </div>
+    </div>
+    <div id="prt-list"></div>
+    <div class="savebar">
+      <div class="save-info"><i class="ti ti-device-floppy"></i><span id="save-txt">Listo para guardar</span></div>
+      <button class="btn sm" id="btn-save" onclick="guardarTodo()"><i class="ti ti-cloud-upload"></i>Guardar en Sheets</button>
+    </div>
+  </div>
+</div>
+
+<!-- TABLA -->
+<div id="sec-tabla" class="sec">
+  <div class="strip" id="tbl-strip"></div>
+  <div class="tabla-card">
+    <div class="tabla-hd"><i class="ti ti-trophy"></i> Tabla de Posiciones — Quiniela Mundial 2026</div>
+    <div class="tcols">
+      <span>#</span><span>Jugador</span>
+      <span style="text-align:center">Pronos</span>
+      <span style="text-align:center">Aciertos</span>
+      <span style="text-align:center">Exactos</span>
+      <span style="text-align:center">Pts</span>
+    </div>
+    <div id="tbl-body"><div class="empty"><div class="ico">⏳</div><h3>Cargando tabla...</h3></div></div>
+  </div>
+</div>
+</div><!-- /main -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── URL DEL APPS SCRIPT (hardcoded) ──
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwfrYo_IT5NmeE33vcOH1qgOQsF5bSXvleFj2sNc5Xxcj2Z80YWqg77GUMNTqp_7_VIpA/exec';
+
+// ── ESTADO ──
+const S = { user: null, pronos: {}, resultados: {}, tabla: [], filtro: 'todos' };
+
+// ── DATOS: GRUPOS A-L ──
+const GRUPOS = {
+"A":[
+  {id:"A1",f:"Jue 12 Jun",h:"14:00",L:"México",V:"Sudáfrica",fL:"🇲🇽",fV:"🇿🇦",est:"Azteca, CDMX"},
+  {id:"A2",f:"Jue 12 Jun",h:"21:00",L:"Corea del Sur",V:"Chequia",fL:"🇰🇷",fV:"🇨🇿",est:"Akron, Zapopan"},
+  {id:"A3",f:"Mié 18 Jun",h:"11:00",L:"Chequia",V:"Sudáfrica",fL:"🇨🇿",fV:"🇿🇦",est:"Mercedes-Benz, Atlanta"},
+  {id:"A4",f:"Mié 18 Jun",h:"20:00",L:"México",V:"Corea del Sur",fL:"🇲🇽",fV:"🇰🇷",est:"Akron, Zapopan"},
+  {id:"A5",f:"Mar 24 Jun",h:"20:00",L:"Chequia",V:"México",fL:"🇨🇿",fV:"🇲🇽",est:"Azteca, CDMX"},
+  {id:"A6",f:"Mar 24 Jun",h:"20:00",L:"Sudáfrica",V:"Corea del Sur",fL:"🇿🇦",fV:"🇰🇷",est:"BBVA, Monterrey"}
+],
+"B":[
+  {id:"B1",f:"Vie 13 Jun",h:"14:00",L:"Canadá",V:"Bosnia",fL:"🇨🇦",fV:"🇧🇦",est:"BMO Field, Toronto"},
+  {id:"B2",f:"Sáb 14 Jun",h:"14:00",L:"Catar",V:"Suiza",fL:"🇶🇦",fV:"🇨🇭",est:"Levi's, Santa Clara"},
+  {id:"B3",f:"Jue 19 Jun",h:"14:00",L:"Suiza",V:"Bosnia",fL:"🇨🇭",fV:"🇧🇦",est:"SoFi, Inglewood"},
+  {id:"B4",f:"Jue 19 Jun",h:"17:00",L:"Canadá",V:"Catar",fL:"🇨🇦",fV:"🇶🇦",est:"BC Place, Vancouver"},
+  {id:"B5",f:"Mar 24 Jun",h:"14:00",L:"Suiza",V:"Canadá",fL:"🇨🇭",fV:"🇨🇦",est:"BC Place, Vancouver"},
+  {id:"B6",f:"Mar 24 Jun",h:"14:00",L:"Bosnia",V:"Catar",fL:"🇧🇦",fV:"🇶🇦",est:"Lumen Field, Seattle"}
+],
+"C":[
+  {id:"C1",f:"Sáb 14 Jun",h:"17:00",L:"Brasil",V:"Marruecos",fL:"🇧🇷",fV:"🇲🇦",est:"MetLife, New Jersey"},
+  {id:"C2",f:"Sáb 14 Jun",h:"20:00",L:"Haití",V:"Escocia",fL:"🇭🇹",fV:"🏴󠁧󠁢󠁳󠁣󠁴󠁿",est:"Gillette, Foxborough"},
+  {id:"C3",f:"Jue 19 Jun",h:"17:00",L:"Escocia",V:"Marruecos",fL:"🏴󠁧󠁢󠁳󠁣󠁴󠁿",fV:"🇲🇦",est:"Gillette, Foxborough"},
+  {id:"C4",f:"Jue 19 Jun",h:"19:30",L:"Brasil",V:"Haití",fL:"🇧🇷",fV:"🇭🇹",est:"Lincoln Financial, Filadelfia"},
+  {id:"C5",f:"Mié 24 Jun",h:"17:00",L:"Escocia",V:"Brasil",fL:"🏴󠁧󠁢󠁳󠁣󠁴󠁿",fV:"🇧🇷",est:"Hard Rock, Miami"},
+  {id:"C6",f:"Mié 24 Jun",h:"17:00",L:"Marruecos",V:"Haití",fL:"🇲🇦",fV:"🇭🇹",est:"Mercedes-Benz, Atlanta"}
+],
+"D":[
+  {id:"D1",f:"Vie 13 Jun",h:"20:00",L:"EUA",V:"Paraguay",fL:"🇺🇸",fV:"🇵🇾",est:"SoFi, Inglewood"},
+  {id:"D2",f:"Dom 14 Jun",h:"23:00",L:"Australia",V:"Turquía",fL:"🇦🇺",fV:"🇹🇷",est:"BC Place, Vancouver"},
+  {id:"D3",f:"Vie 20 Jun",h:"14:00",L:"EUA",V:"Australia",fL:"🇺🇸",fV:"🇦🇺",est:"Lumen Field, Seattle"},
+  {id:"D4",f:"Vie 20 Jun",h:"22:00",L:"Turquía",V:"Paraguay",fL:"🇹🇷",fV:"🇵🇾",est:"Levi's, Santa Clara"},
+  {id:"D5",f:"Jue 26 Jun",h:"21:00",L:"Turquía",V:"EUA",fL:"🇹🇷",fV:"🇺🇸",est:"SoFi, Inglewood"},
+  {id:"D6",f:"Jue 26 Jun",h:"21:00",L:"Paraguay",V:"Australia",fL:"🇵🇾",fV:"🇦🇺",est:"Levi's, Santa Clara"}
+],
+"E":[
+  {id:"E1",f:"Dom 15 Jun",h:"12:00",L:"Alemania",V:"Curazao",fL:"🇩🇪",fV:"🇨🇼",est:"NRG, Houston"},
+  {id:"E2",f:"Dom 15 Jun",h:"18:00",L:"Costa de Marfil",V:"Ecuador",fL:"🇨🇮",fV:"🇪🇨",est:"Lincoln Financial, Filadelfia"},
+  {id:"E3",f:"Vie 20 Jun",h:"15:00",L:"Alemania",V:"Costa de Marfil",fL:"🇩🇪",fV:"🇨🇮",est:"BMO Field, Toronto"},
+  {id:"E4",f:"Vie 20 Jun",h:"19:00",L:"Ecuador",V:"Curazao",fL:"🇪🇨",fV:"🇨🇼",est:"Arrowhead, Kansas City"},
+  {id:"E5",f:"Jue 26 Jun",h:"15:00",L:"Curazao",V:"Costa de Marfil",fL:"🇨🇼",fV:"🇨🇮",est:"Lincoln Financial, Filadelfia"},
+  {id:"E6",f:"Jue 26 Jun",h:"15:00",L:"Ecuador",V:"Alemania",fL:"🇪🇨",fV:"🇩🇪",est:"MetLife, New Jersey"}
+],
+"F":[
+  {id:"F1",f:"Dom 15 Jun",h:"15:00",L:"Países Bajos",V:"Japón",fL:"🇳🇱",fV:"🇯🇵",est:"AT&T, Arlington"},
+  {id:"F2",f:"Dom 15 Jun",h:"21:00",L:"Suecia",V:"Túnez",fL:"🇸🇪",fV:"🇹🇳",est:"BBVA, Monterrey"},
+  {id:"F3",f:"Sáb 21 Jun",h:"12:00",L:"Países Bajos",V:"Suecia",fL:"🇳🇱",fV:"🇸🇪",est:"NRG, Houston"},
+  {id:"F4",f:"Dom 21 Jun",h:"23:00",L:"Túnez",V:"Japón",fL:"🇹🇳",fV:"🇯🇵",est:"BBVA, Monterrey"},
+  {id:"F5",f:"Vie 26 Jun",h:"18:00",L:"Japón",V:"Suecia",fL:"🇯🇵",fV:"🇸🇪",est:"AT&T, Arlington"},
+  {id:"F6",f:"Vie 26 Jun",h:"18:00",L:"Túnez",V:"Países Bajos",fL:"🇹🇳",fV:"🇳🇱",est:"Arrowhead, Kansas City"}
+],
+"G":[
+  {id:"G1",f:"Lun 16 Jun",h:"14:00",L:"Bélgica",V:"Egipto",fL:"🇧🇪",fV:"🇪🇬",est:"Lumen Field, Seattle"},
+  {id:"G2",f:"Lun 16 Jun",h:"20:00",L:"Irán",V:"Nueva Zelanda",fL:"🇮🇷",fV:"🇳🇿",est:"SoFi, Inglewood"},
+  {id:"G3",f:"Sáb 21 Jun",h:"14:00",L:"Bélgica",V:"Irán",fL:"🇧🇪",fV:"🇮🇷",est:"SoFi, Inglewood"},
+  {id:"G4",f:"Sáb 21 Jun",h:"20:00",L:"Nueva Zelanda",V:"Egipto",fL:"🇳🇿",fV:"🇪🇬",est:"BC Place, Vancouver"},
+  {id:"G5",f:"Vie 27 Jun",h:"22:00",L:"Egipto",V:"Irán",fL:"🇪🇬",fV:"🇮🇷",est:"Lumen Field, Seattle"},
+  {id:"G6",f:"Vie 27 Jun",h:"22:00",L:"Nueva Zelanda",V:"Bélgica",fL:"🇳🇿",fV:"🇧🇪",est:"BC Place, Vancouver"}
+],
+"H":[
+  {id:"H1",f:"Lun 16 Jun",h:"11:00",L:"España",V:"Cabo Verde",fL:"🇪🇸",fV:"🇨🇻",est:"Mercedes-Benz, Atlanta"},
+  {id:"H2",f:"Lun 16 Jun",h:"17:00",L:"Arabia Saudita",V:"Uruguay",fL:"🇸🇦",fV:"🇺🇾",est:"Hard Rock, Miami"},
+  {id:"H3",f:"Sáb 21 Jun",h:"11:00",L:"España",V:"Arabia Saudita",fL:"🇪🇸",fV:"🇸🇦",est:"Mercedes-Benz, Atlanta"},
+  {id:"H4",f:"Sáb 21 Jun",h:"17:00",L:"Uruguay",V:"Cabo Verde",fL:"🇺🇾",fV:"🇨🇻",est:"Hard Rock, Miami"},
+  {id:"H5",f:"Vie 27 Jun",h:"19:00",L:"Cabo Verde",V:"Arabia Saudita",fL:"🇨🇻",fV:"🇸🇦",est:"NRG, Houston"},
+  {id:"H6",f:"Vie 27 Jun",h:"19:00",L:"Uruguay",V:"España",fL:"🇺🇾",fV:"🇪🇸",est:"Akron, Zapopan"}
+],
+"I":[
+  {id:"I1",f:"Mar 17 Jun",h:"14:00",L:"Francia",V:"Senegal",fL:"🇫🇷",fV:"🇸🇳",est:"MetLife, New Jersey"},
+  {id:"I2",f:"Mar 17 Jun",h:"17:00",L:"Irak",V:"Noruega",fL:"🇮🇶",fV:"🇳🇴",est:"Gillette, Foxborough"},
+  {id:"I3",f:"Dom 22 Jun",h:"16:00",L:"Francia",V:"Irak",fL:"🇫🇷",fV:"🇮🇶",est:"Lincoln Financial, Filadelfia"},
+  {id:"I4",f:"Dom 22 Jun",h:"19:00",L:"Noruega",V:"Senegal",fL:"🇳🇴",fV:"🇸🇳",est:"MetLife, New Jersey"},
+  {id:"I5",f:"Jue 27 Jun",h:"14:00",L:"Noruega",V:"Francia",fL:"🇳🇴",fV:"🇫🇷",est:"Gillette, Foxborough"},
+  {id:"I6",f:"Jue 27 Jun",h:"14:00",L:"Senegal",V:"Irak",fL:"🇸🇳",fV:"🇮🇶",est:"BMO Field, Toronto"}
+],
+"J":[
+  {id:"J1",f:"Mar 17 Jun",h:"20:00",L:"Argentina",V:"Argelia",fL:"🇦🇷",fV:"🇩🇿",est:"Arrowhead, Kansas City"},
+  {id:"J2",f:"Mié 17 Jun",h:"23:00",L:"Austria",V:"Jordania",fL:"🇦🇹",fV:"🇯🇴",est:"Levi's, Santa Clara"},
+  {id:"J3",f:"Dom 22 Jun",h:"12:00",L:"Argentina",V:"Austria",fL:"🇦🇷",fV:"🇦🇹",est:"AT&T, Arlington"},
+  {id:"J4",f:"Dom 22 Jun",h:"22:00",L:"Jordania",V:"Argelia",fL:"🇯🇴",fV:"🇩🇿",est:"Levi's, Santa Clara"},
+  {id:"J5",f:"Sáb 28 Jun",h:"21:00",L:"Argelia",V:"Austria",fL:"🇩🇿",fV:"🇦🇹",est:"Arrowhead, Kansas City"},
+  {id:"J6",f:"Sáb 28 Jun",h:"21:00",L:"Jordania",V:"Argentina",fL:"🇯🇴",fV:"🇦🇷",est:"AT&T, Arlington"}
+],
+"K":[
+  {id:"K1",f:"Mié 18 Jun",h:"12:00",L:"Portugal",V:"R.D. Congo",fL:"🇵🇹",fV:"🇨🇩",est:"NRG, Houston"},
+  {id:"K2",f:"Mié 18 Jun",h:"21:00",L:"Uzbekistán",V:"Colombia",fL:"🇺🇿",fV:"🇨🇴",est:"Azteca, CDMX"},
+  {id:"K3",f:"Mar 24 Jun",h:"12:00",L:"Portugal",V:"Uzbekistán",fL:"🇵🇹",fV:"🇺🇿",est:"NRG, Houston"},
+  {id:"K4",f:"Mar 24 Jun",h:"21:00",L:"Colombia",V:"R.D. Congo",fL:"🇨🇴",fV:"🇨🇩",est:"Akron, Zapopan"},
+  {id:"K5",f:"Sáb 28 Jun",h:"18:30",L:"Colombia",V:"Portugal",fL:"🇨🇴",fV:"🇵🇹",est:"Hard Rock, Miami"},
+  {id:"K6",f:"Sáb 28 Jun",h:"18:30",L:"R.D. Congo",V:"Uzbekistán",fL:"🇨🇩",fV:"🇺🇿",est:"Mercedes-Benz, Atlanta"}
+],
+"L":[
+  {id:"L1",f:"Mié 18 Jun",h:"15:00",L:"Inglaterra",V:"Croacia",fL:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",fV:"🇭🇷",est:"AT&T, Arlington"},
+  {id:"L2",f:"Mié 18 Jun",h:"18:00",L:"Ghana",V:"Panamá",fL:"🇬🇭",fV:"🇵🇦",est:"BMO Field, Toronto"},
+  {id:"L3",f:"Mar 24 Jun",h:"15:00",L:"Inglaterra",V:"Ghana",fL:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",fV:"🇬🇭",est:"Gillette, Foxborough"},
+  {id:"L4",f:"Mar 24 Jun",h:"18:00",L:"Panamá",V:"Croacia",fL:"🇵🇦",fV:"🇭🇷",est:"BMO Field, Toronto"},
+  {id:"L5",f:"Sáb 28 Jun",h:"16:00",L:"Panamá",V:"Inglaterra",fL:"🇵🇦",fV:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",est:"MetLife, New Jersey"},
+  {id:"L6",f:"Sáb 28 Jun",h:"16:00",L:"Croacia",V:"Ghana",fL:"🇭🇷",fV:"🇬🇭",est:"Lincoln Financial, Filadelfia"}
+]};
+const ALL = Object.values(GRUPOS).flat();
+const TOTAL = ALL.length;
+
+// ── TIEMPO ──
+const MES={Jun:5,Jul:6};
+function matchTime(f,h){
+  const p=f.split(' ');const[hh,mm]=h.split(':').map(Number);
+  return new Date(2026,MES[p[2]]||5,parseInt(p[1]),hh,mm);
+}
+function lockSt(f,h){
+  const diff=matchTime(f,h)-Date.now()-3600000;
+  if(diff<=0)return{s:'locked',lbl:'🔒 Cerrado',css:'locked'};
+  if(diff<7200000)return{s:'soon',lbl:'⚠️ Cierra pronto',css:'soon'};
+  return{s:'open',lbl:'✅ Abierto',css:'open'};
+}
+
+// ── SHEETS API (usa no-cors → jsonp trick via URL params) ──
+function sheetGet(params){
+  return new Promise(resolve=>{
+    const cb='cb'+Date.now();
+    const url=SCRIPT_URL+'?'+new URLSearchParams({...params,callback:cb});
+    const script=document.createElement('script');
+    window[cb]=data=>{resolve(data);delete window[cb];script.remove();};
+    script.onerror=()=>{resolve(null);delete window[cb];script.remove();};
+    script.src=url;document.head.appendChild(script);
+    setTimeout(()=>{if(window[cb]){resolve(null);delete window[cb];script.remove();}},8000);
+  });
+}
+async function sheetPost(body){
+  try{
+    const r=await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify(body)});
+    return await r.json();
+  }catch{
+    // fallback: GET con parámetros
+    try{
+      const r=await fetch(SCRIPT_URL+'?'+new URLSearchParams({action:body.action,data:JSON.stringify(body)}));
+      return await r.json();
+    }catch{return null;}
+  }
+}
+
+// ── INIT ──
+window.addEventListener('DOMContentLoaded', async()=>{
+  const bar=document.getElementById('conn-bar');
+  bar.innerHTML='<i class="ti ti-loader"></i> Conectando con Google Sheets...';
+  // Cargar stats generales
+  try{
+    const r=await fetch(SCRIPT_URL+'?action=getStats');
+    const data=await r.json();
+    if(data&&data.ok){
+      bar.innerHTML='<i class="ti ti-circle-check" style="color:var(--g1)"></i> <span style="color:var(--g1);font-weight:700">Conectado a Google Sheets</span>';
+      bar.style.background='#ECFDF5';bar.style.borderColor='#A7F3D0';
+      document.getElementById('kpi-jugadores').textContent=data.stats.totalJugadores;
+      document.getElementById('kpi-pronos').textContent=data.stats.totalPronos;
+    }
+  }catch(e){
+    bar.innerHTML='<i class="ti ti-wifi-off"></i> <span>Sin conexión a Sheets — modo local activo</span>';
+    bar.style.background='#FEF3C7';bar.style.borderColor='#FDE68A';bar.style.color='#92400E';
+  }
+  cargarTabla();
+});
+
+// ── REGISTRO ──
+async function registrar(){
+  const n=document.getElementById('rn').value.trim();
+  const c=document.getElementById('rc').value.trim();
+  const t=document.getElementById('rt').value.trim();
+  let ok=true;
+  ['n','c','t'].forEach(x=>{document.getElementById('e'+x).style.display='none';document.getElementById('r'+x).classList.remove('er');});
+  if(n.length<3){showErr('n','Ingresa tu nombre completo');ok=false;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)){showErr('c','Correo inválido');ok=false;}
+  if(t.replace(/\D/g,'').length<10){showErr('t','10 dígitos requeridos');ok=false;}
+  if(!ok)return;
+
+  const btn=document.getElementById('btn-reg');
+  btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Guardando...';
+
+  let user;
+  try{
+    const r=await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'registrarUsuario',nombre:n,correo:c,tel:t.replace(/\D/g,'')})});
+    const data=await r.json();
+    if(data&&data.ok){
+      user=data.usuario;
+      toast(data.existe?'👋 Sesión iniciada':'✅ ¡Registrado en Sheets!','ok');
+    }
+  }catch(e){
+    user={id:'local_'+Date.now(),nombre:n,correo:c,tel:t.replace(/\D/g,'')};
+    toast('⚠️ Guardado localmente (sin conexión)','inf');
+  }
+
+  S.user=user;S.pronos={};
+  try{
+    const pr=await fetch(SCRIPT_URL+'?action=getPronos&userId='+user.id);
+    const pdata=await pr.json();
+    if(pdata&&pdata.ok)S.pronos=pdata.pronos||{};
+  }catch{}
+
+  btn.disabled=false;btn.innerHTML='<i class="ti ti-check"></i>Registrarme';
+  showLoggedIn();
+  await cargarTabla();
+}
+
+function showErr(f,m){document.getElementById('e'+f).textContent=m;document.getElementById('e'+f).style.display='block';document.getElementById('r'+f).classList.add('er');}
+function showLoggedIn(){
+  document.getElementById('frm-wrap').style.display='none';
+  document.getElementById('logged-wrap').style.display='block';
+  document.getElementById('chip-name').textContent=S.user.nombre;
+  document.getElementById('logged-info').innerHTML=S.user.correo+'<br>Tel: '+S.user.tel;
+  renderMyStats();
+}
+function renderMyStats(){
+  const pc=Object.keys(S.pronos).length;
+  const me=S.tabla.find(r=>r.correo===S.user?.correo);
+  document.getElementById('my-stats-grid').innerHTML=`
+    <div class="scard"><div class="scard-n">${pc}</div><div class="scard-l">Pronósticos</div>
+      <div class="progress-bar-wrap"><div class="progress-bar" style="width:${Math.round(pc/TOTAL*100)}%"></div></div></div>
+    <div class="scard"><div class="scard-n gold">${me?.aciertos||0}</div><div class="scard-l">Aciertos</div></div>
+    <div class="scard"><div class="scard-n blue">${me?.pts||0}</div><div class="scard-l">Puntos</div></div>`;
+}
+function loginModal(){
+  const c=prompt('Ingresa tu correo registrado:');if(!c)return;
+  fetch(SCRIPT_URL+'?action=getUsuarios').then(r=>r.json()).then(data=>{
+    const u=data.usuarios?.find(x=>x.correo===c.trim());
+    if(u){S.user=u;S.pronos={};
+      fetch(SCRIPT_URL+'?action=getPronos&userId='+u.id).then(r=>r.json()).then(p=>{if(p.ok)S.pronos=p.pronos||{};});
+      toast('👋 Bienvenido, '+u.nombre.split(' ')[0],'ok');showLoggedIn();}
+    else toast('No encontramos esa cuenta','er');
+  }).catch(()=>toast('Error de conexión','er'));
+}
+function logout(){S.user=null;S.pronos={};document.getElementById('frm-wrap').style.display='block';document.getElementById('logged-wrap').style.display='none';}
+function signo(l,v){return l>v?'L':l<v?'V':'E'}
+
+// ── PARTIDOS ──
+function setFiltro(f,btn){S.filtro=f;document.querySelectorAll('.chip').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderPartidos();}
+function filtrar(ms){
+  switch(S.filtro){
+    case 'mexico':return ms.filter(m=>m.L.includes('México')||m.V.includes('México'));
+    case 'abiertos':return ms.filter(m=>lockSt(m.f,m.h).s!=='locked');
+    case 'cerrados':return ms.filter(m=>lockSt(m.f,m.h).s==='locked');
+    case 'faltantes':return ms.filter(m=>!S.pronos[m.id]);
+    default:return ms;
+  }
+}
+function renderPartidos(){
+  const locked=!S.user;
+  document.getElementById('prt-locked').style.display=locked?'block':'none';
+  document.getElementById('prt-content').style.display=locked?'none':'block';
+  if(locked)return;
+  const pc=Object.keys(S.pronos).length;
+  const resC=Object.keys(S.resultados).length;
+  let aciertos=0,exactos=0;
+  Object.entries(S.pronos).forEach(([id,p])=>{
+    const real=S.resultados[id];if(!real)return;
+    if(signo(Number(p.local),Number(p.visitante))===signo(real.local,real.visitante))aciertos++;
+    if(Number(p.local)===real.local&&Number(p.visitante)===real.visitante)exactos++;
+  });
+  document.getElementById('prt-strip').innerHTML=`
+    <div class="scard"><div class="scard-n">${pc}<span style="font-size:.9rem;color:var(--gris)">/${TOTAL}</span></div><div class="scard-l">Pronosticados</div><div class="progress-bar-wrap" style="margin-top:.3rem"><div class="progress-bar" style="width:${Math.round(pc/TOTAL*100)}%"></div></div></div>
+    <div class="scard"><div class="scard-n gold">${aciertos}</div><div class="scard-l">Mis aciertos</div></div>
+    <div class="scard"><div class="scard-n" style="color:var(--oro3)">${exactos}</div><div class="scard-l">Exactos</div></div>
+    <div class="scard"><div class="scard-n blue">${resC}</div><div class="scard-l">Resultados oficiales</div></div>
+    <div class="scard"><div class="scard-n red">${TOTAL-pc}</div><div class="scard-l">Sin llenar</div></div>`;
+
+  let html='';
+  Object.entries(GRUPOS).forEach(([grp,partidos])=>{
+    const fl=filtrar(partidos);if(!fl.length)return;
+    const pg=partidos.filter(m=>S.pronos[m.id]).length;
+    html+=`<div class="phase-header"><span class="phase-title">Grupo ${grp}</span><span class="phase-pill">${fl.length} partidos</span><span class="progress-mini">${pg}/${partidos.length} pronosticados</span></div>`;
+    fl.forEach(m=>{html+=renderCard(m);});
+  });
+  document.getElementById('prt-list').innerHTML=html||'<div class="empty"><div class="ico">🔍</div><h3>Sin partidos con ese filtro</h3></div>';
+}
+function renderCard(m){
+  const lk=lockSt(m.f,m.h);const locked=lk.s==='locked';
+  const p=S.pronos[m.id];const vL=p!=null?p.local:'',vV=p!=null?p.visitante:'';
+  const filled=p!=null;const isMx=m.L.includes('México')||m.V.includes('México');
+  const real=S.resultados[m.id];
+  let acHtml='';
+  if(real&&p!=null){
+    const pS=signo(Number(p.local),Number(p.visitante)),rS=signo(real.local,real.visitante);
+    const exact=Number(p.local)===real.local&&Number(p.visitante)===real.visitante;
+    if(exact)acHtml='<span class="acert-badge exact">⭐ Exacto +3pts</span>';
+    else if(pS===rS)acHtml='<span class="acert-badge hit">✅ Acierto +1pt</span>';
+    else acHtml='<span class="acert-badge miss">❌ Fallido</span>';
+  }
+  return`<div class="mcard${locked?' locked':''}${isMx?' mx-match':''}">
+    <div class="mhdr">
+      <div class="mhdr-left">📅 ${m.f} · ⏰ ${m.h} CDT</div>
+      <div class="mhdr-right"><span class="venue">📍 ${m.est}</span><span class="lbadge ${lk.css}">${lk.lbl}</span></div>
+    </div>
+    <div class="mbody">
+      <div class="team"><span class="tflag">${m.fL}</span><span class="tname">${m.L}</span></div>
+      <div class="center-col"><span class="vs-lbl">PRONÓSTICO</span>
+        <div class="scores">
+          <input class="sinput${filled?' filled':''}" type="number" min="0" max="99" value="${vL}" placeholder="?" id="sl-${m.id}" ${locked?'disabled':''} onchange="updP('${m.id}')">
+          <span class="sdash">—</span>
+          <input class="sinput${filled?' filled':''}" type="number" min="0" max="99" value="${vV}" placeholder="?" id="sv-${m.id}" ${locked?'disabled':''} onchange="updP('${m.id}')">
+        </div>
+      </div>
+      <div class="team away"><span class="tflag">${m.fV}</span><span class="tname">${m.V}</span></div>
+    </div>
+    ${real?`<div class="result-row">Resultado oficial: <strong class="result-real">${real.local} – ${real.visitante}</strong>${acHtml}</div>`:''}
+  </div>`;
+}
+function updP(id){
+  const sl=document.getElementById('sl-'+id),sv=document.getElementById('sv-'+id);
+  if(!sl||!sv)return;
+  if(sl.value===''&&sv.value==='')delete S.pronos[id];
+  else S.pronos[id]={local:parseInt(sl.value)||0,visitante:parseInt(sv.value)||0};
+  [sl,sv].forEach(el=>el.classList.toggle('filled',el.value!==''));
+  document.getElementById('save-txt').textContent='💾 Cambios pendientes...';
+}
+async function guardarTodo(){
+  if(!S.user){toast('Inicia sesión primero','er');return;}
+  const btn=document.getElementById('btn-save');
+  btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Guardando...';
+  const pronos=Object.entries(S.pronos).map(([pid,p])=>{
+    const m=ALL.find(x=>x.id===pid)||{};
+    return{partidoId:pid,grupo:pid[0],local:m.L||'',visitante:m.V||'',golesL:p.local,golesV:p.visitante,bloqueado:false};
+  });
+  try{
+    const r=await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'guardarPronos',userId:S.user.id,pronos})});
+    const data=await r.json();
+    if(data&&data.ok){
+      toast(`✅ Guardado: ${data.nuevos} nuevos, ${data.actualizados} actualizados`,'ok');
+      document.getElementById('save-txt').textContent='✅ Guardado '+new Date().toLocaleTimeString('es-MX');
+      await cargarTabla();renderMyStats();
+    }else toast('Error al guardar','er');
+  }catch{toast('⚠️ Sin conexión — datos guardados localmente','inf');document.getElementById('save-txt').textContent='💾 Guardado localmente';}
+  btn.disabled=false;btn.innerHTML='<i class="ti ti-cloud-upload"></i>Guardar en Sheets';
+  renderPartidos();
+}
+
+// ── TABLA ──
+async function cargarTabla(){
+  try{
+    const r=await fetch(SCRIPT_URL+'?action=getTabla');
+    const data=await r.json();
+    if(data&&data.ok&&data.tabla){
+      S.tabla=data.tabla;
+      const lider=data.tabla[0];
+      if(lider){document.getElementById('kpi-aciertos').textContent=lider.aciertos||0;}
+      document.getElementById('kpi-jugadores').textContent=data.tabla.length;
+    }
+    const rr=await fetch(SCRIPT_URL+'?action=getResultados');
+    const rdata=await rr.json();
+    if(rdata&&rdata.ok)S.resultados=rdata.resultados||{};
+  }catch{}
+  renderTabla();
+}
+function renderTabla(){
+  const rows=S.tabla;
+  const medals=['🥇','🥈','🥉'];
+  const rCss=['r1','r2','r3'];
+  const pCss=['g','s','b'];
+  const maxPts=rows[0]?.pts||1;
+  const strip=`
+    <div class="scard"><div class="scard-n">${rows.length}</div><div class="scard-l">Jugadores</div></div>
+    <div class="scard"><div class="scard-n gold">${rows[0]?.pts||0}</div><div class="scard-l">Puntaje líder</div></div>
+    <div class="scard"><div class="scard-n" style="color:var(--g1)">${rows[0]?.aciertos||0}</div><div class="scard-l">Máx. aciertos</div></div>
+    <div class="scard"><div class="scard-n blue">${Object.keys(S.resultados).length}</div><div class="scard-l">Resultados oficiales</div></div>`;
+  document.getElementById('tbl-strip').innerHTML=strip;
+  if(!rows.length){
+    document.getElementById('tbl-body').innerHTML='<div class="empty"><div class="ico">📋</div><h3>Sin participantes aún</h3><p>¡Regístrate y llena tus pronósticos!</p></div>';return;
+  }
+  document.getElementById('tbl-body').innerHTML=rows.map((r,i)=>{
+    const isMy=S.user&&r.correo===S.user.correo;
+    const pct=maxPts?Math.round((r.pts/maxPts)*100):0;
+    const pcc=i<3?pCss[i]:'n';
+    return`<div class="trow ${i<3?rCss[i]:''}" style="${isMy?'outline:2px solid var(--g2);outline-offset:-2px;':''}">
+      <span>${i<3?medals[i]:i+1}</span>
+      <div><div style="font-weight:700">${r.nombre}${isMy?' <span style="font-size:.65rem;background:var(--g3);color:var(--g1);padding:.1rem .4rem;border-radius:4px;font-weight:700">Tú</span>':''}</div>
+      <div class="progress-bar-wrap"><div class="progress-bar" style="width:${pct}%"></div></div></div>
+      <span style="text-align:center;color:var(--gris)">${r.jugados}</span>
+      <span style="text-align:center;font-weight:700;color:var(--g1)">${r.aciertos}</span>
+      <span style="text-align:center;color:var(--oro)">${r.exactos}</span>
+      <span style="text-align:center"><span class="pts-chip ${pcc}">${r.pts}</span></span>
+    </div>`;
+  }).join('');
+}
+
+// ── NAV ──
+function goTab(id){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById('sec-'+id).classList.add('on');
+  const idx={registro:0,partidos:1,tabla:2}[id];
+  document.querySelectorAll('.tab')[idx].classList.add('on');
+  if(id==='partidos')renderPartidos();
+  if(id==='tabla')cargarTabla();
+}
+
+// ── TOAST ──
+function toast(msg,type='inf'){
+  const t=document.getElementById('toast');t.textContent=msg;t.className=`toast ${type} show`;
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3500);
+}
+</script>
+</body>
+</html>
